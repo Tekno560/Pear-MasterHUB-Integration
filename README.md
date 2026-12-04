@@ -1,6 +1,6 @@
 # Pear MasterHUB Integration
 
-A native [HubDeck](https://github.com/Przemotar/hubdeck) plugin for controlling [Pear Desktop](https://github.com/pear-devs/pear-desktop) from the Cooler Master MasterHUB on Windows. It is an independent, community-made integration, not an official Cooler Master, HubDeck, Pear, or YouTube product.
+A native [HubDeck](https://github.com/Przemotar/hubdeck) plugin for controlling [Pear Desktop](https://github.com/pear-devs/pear-desktop) from the Cooler Master MasterHUB on Windows. It is an independent, community-made integration, not an official Cooler Master, HubDeck, Pear, or YouTube product. Really was just made for myself since the features I wanted either didn't exist or work properly. Note that the vast majority of coding was done with AI. I've been using it with no issues so far though. 
 
 **Version 1.0.0** · Windows · Node.js 22+ · No npm dependencies
 
