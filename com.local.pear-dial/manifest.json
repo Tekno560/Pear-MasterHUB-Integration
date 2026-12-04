@@ -1,0 +1,1358 @@
+{
+  "id": "com.local.pear-dial",
+  "name": "Pear MasterHUB Integration",
+  "version": "1.0.0",
+  "command": "node plugin.js",
+  "permissions": [
+    "network",
+    "audio"
+  ],
+  "actions": [
+    {
+      "id": "now-playing",
+      "name": "Circular Now Playing",
+      "description": "Circular artwork, customizable ring, configurable push and rotation. Assign to the dial display/press and turn.",
+      "icon": "music",
+      "inputs": [
+        "press",
+        "turn"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "text",
+          "label": "Track text",
+          "type": "select",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "None"
+            ],
+            [
+              "title",
+              "Title"
+            ],
+            [
+              "both",
+              "Title and artist"
+            ]
+          ]
+        },
+        {
+          "key": "progress",
+          "label": "Progress ring",
+          "type": "select",
+          "default": "green",
+          "options": [
+            [
+              "green",
+              "Green"
+            ],
+            [
+              "white",
+              "White"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "blue",
+              "Blue"
+            ],
+            [
+              "custom",
+              "Custom color"
+            ],
+            [
+              "off",
+              "Off"
+            ]
+          ]
+        },
+        {
+          "key": "ringColor",
+          "label": "Custom ring color (hex, e.g. #FF8800)",
+          "type": "text",
+          "default": "#1ed760"
+        },
+        {
+          "key": "pressAction",
+          "label": "Dial press",
+          "type": "select",
+          "default": "toggle-play",
+          "options": [
+            [
+              "toggle-play",
+              "Play / pause"
+            ],
+            [
+              "play",
+              "Play"
+            ],
+            [
+              "pause",
+              "Pause"
+            ],
+            [
+              "next",
+              "Next track"
+            ],
+            [
+              "previous",
+              "Previous track"
+            ],
+            [
+              "toggle-mute",
+              "Mute Pear (Windows app)"
+            ],
+            [
+              "shuffle",
+              "Shuffle"
+            ],
+            [
+              "repeat",
+              "Cycle repeat"
+            ],
+            [
+              "restart",
+              "Restart track"
+            ],
+            [
+              "volume-up",
+              "Volume up"
+            ],
+            [
+              "volume-down",
+              "Volume down"
+            ],
+            [
+              "volume-set",
+              "Set volume"
+            ],
+            [
+              "playlist",
+              "Play / queue playlist"
+            ],
+            [
+              "track",
+              "Play / queue track"
+            ],
+            [
+              "none",
+              "Do nothing"
+            ]
+          ]
+        },
+        {
+          "key": "turnAction",
+          "label": "Dial rotation",
+          "type": "select",
+          "default": "volume",
+          "options": [
+            [
+              "volume",
+              "Pear Windows app volume"
+            ],
+            [
+              "tracks",
+              "Previous / next track"
+            ],
+            [
+              "seek",
+              "Seek within track"
+            ],
+            [
+              "none",
+              "Do nothing"
+            ]
+          ]
+        },
+        {
+          "key": "reverse",
+          "label": "Reverse turn direction",
+          "type": "select",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "No"
+            ],
+            [
+              "on",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "key": "volumeStep",
+          "label": "Volume step (%) per detent",
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 25
+        },
+        {
+          "key": "seekStep",
+          "label": "Seek seconds per detent",
+          "type": "number",
+          "default": 10,
+          "min": 1,
+          "max": 120
+        },
+        {
+          "key": "volumeTarget",
+          "label": "Set volume (%)",
+          "type": "number",
+          "default": 50,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "playlistId",
+          "label": "Playlist URL or ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "trackIds",
+          "label": "Optional video IDs or watch URLs (one per line; overrides playlist)",
+          "type": "multiline",
+          "default": ""
+        },
+        {
+          "key": "queueMode",
+          "label": "Queue behavior",
+          "type": "select",
+          "default": "next",
+          "options": [
+            [
+              "next",
+              "Play now (queue playlist first)"
+            ],
+            [
+              "end",
+              "Append to queue"
+            ]
+          ]
+        },
+        {
+          "key": "playlistShuffle",
+          "label": "Playlist play order",
+          "type": "select",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "Original playlist order (exact at 1 request)"
+            ],
+            [
+              "on",
+              "Randomize every time"
+            ]
+          ]
+        },
+        {
+          "key": "queueConcurrency",
+          "label": "Simultaneous queue requests",
+          "type": "select",
+          "default": "4",
+          "options": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "8",
+              "8"
+            ],
+            [
+              "10",
+              "10"
+            ],
+            [
+              "12",
+              "12"
+            ]
+          ]
+        },
+        {
+          "key": "videoId",
+          "label": "Track URL or video ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "square-now-playing",
+      "name": "Square Now Playing",
+      "description": "Album artwork and horizontal progress; configurable press.",
+      "icon": "music",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "text",
+          "label": "Track text",
+          "type": "select",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "None"
+            ],
+            [
+              "title",
+              "Title"
+            ],
+            [
+              "both",
+              "Title and artist"
+            ]
+          ]
+        },
+        {
+          "key": "progress",
+          "label": "Progress ring",
+          "type": "select",
+          "default": "green",
+          "options": [
+            [
+              "green",
+              "Green"
+            ],
+            [
+              "white",
+              "White"
+            ],
+            [
+              "red",
+              "Red"
+            ],
+            [
+              "blue",
+              "Blue"
+            ],
+            [
+              "custom",
+              "Custom color"
+            ],
+            [
+              "off",
+              "Off"
+            ]
+          ]
+        },
+        {
+          "key": "ringColor",
+          "label": "Custom ring color (hex, e.g. #FF8800)",
+          "type": "text",
+          "default": "#1ed760"
+        },
+        {
+          "key": "pressAction",
+          "label": "Key press",
+          "type": "select",
+          "default": "toggle-play",
+          "options": [
+            [
+              "toggle-play",
+              "Play / pause"
+            ],
+            [
+              "play",
+              "Play"
+            ],
+            [
+              "pause",
+              "Pause"
+            ],
+            [
+              "next",
+              "Next track"
+            ],
+            [
+              "previous",
+              "Previous track"
+            ],
+            [
+              "toggle-mute",
+              "Mute Pear (Windows app)"
+            ],
+            [
+              "shuffle",
+              "Shuffle"
+            ],
+            [
+              "repeat",
+              "Cycle repeat"
+            ],
+            [
+              "restart",
+              "Restart track"
+            ],
+            [
+              "volume-up",
+              "Volume up"
+            ],
+            [
+              "volume-down",
+              "Volume down"
+            ],
+            [
+              "volume-set",
+              "Set volume"
+            ],
+            [
+              "playlist",
+              "Play / queue playlist"
+            ],
+            [
+              "track",
+              "Play / queue track"
+            ],
+            [
+              "none",
+              "Do nothing"
+            ]
+          ]
+        },
+        {
+          "key": "volumeStep",
+          "label": "Volume step (%) per detent",
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 25
+        },
+        {
+          "key": "volumeTarget",
+          "label": "Set volume (%)",
+          "type": "number",
+          "default": 50,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "playlistId",
+          "label": "Playlist URL or ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "trackIds",
+          "label": "Optional video IDs or watch URLs (one per line; overrides playlist)",
+          "type": "multiline",
+          "default": ""
+        },
+        {
+          "key": "queueMode",
+          "label": "Queue behavior",
+          "type": "select",
+          "default": "next",
+          "options": [
+            [
+              "next",
+              "Play now (queue playlist first)"
+            ],
+            [
+              "end",
+              "Append to queue"
+            ]
+          ]
+        },
+        {
+          "key": "playlistShuffle",
+          "label": "Playlist play order",
+          "type": "select",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "Original playlist order (exact at 1 request)"
+            ],
+            [
+              "on",
+              "Randomize every time"
+            ]
+          ]
+        },
+        {
+          "key": "queueConcurrency",
+          "label": "Simultaneous queue requests",
+          "type": "select",
+          "default": "4",
+          "options": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "8",
+              "8"
+            ],
+            [
+              "10",
+              "10"
+            ],
+            [
+              "12",
+              "12"
+            ]
+          ]
+        },
+        {
+          "key": "videoId",
+          "label": "Track URL or video ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "rotation",
+      "name": "Music Rotation",
+      "description": "Turn a knob, roller or dial for Windows app volume, track skipping or seek. Does not replace album art.",
+      "icon": "volume-2",
+      "inputs": [
+        "turn"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "turnAction",
+          "label": "Rotation action",
+          "type": "select",
+          "default": "volume",
+          "options": [
+            [
+              "volume",
+              "Pear Windows app volume"
+            ],
+            [
+              "tracks",
+              "Previous / next track"
+            ],
+            [
+              "seek",
+              "Seek within track"
+            ],
+            [
+              "none",
+              "Do nothing"
+            ]
+          ]
+        },
+        {
+          "key": "reverse",
+          "label": "Reverse direction",
+          "type": "select",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "No"
+            ],
+            [
+              "on",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "key": "volumeStep",
+          "label": "Volume step (%) per detent",
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 25
+        },
+        {
+          "key": "seekStep",
+          "label": "Seek seconds per detent",
+          "type": "number",
+          "default": 10,
+          "min": 1,
+          "max": 120
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "volume-fader",
+      "name": "Pear Volume Fader",
+      "description": "Adjust Pear Desktop’s Windows audio session only, not the internal player slider or system volume.",
+      "icon": "volume-2",
+      "inputs": [
+        "slide"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "name": "Custom Music Button",
+      "description": "Any supported music command with optional label and live state.",
+      "icon": "music",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "pressAction",
+          "label": "Key action",
+          "type": "select",
+          "default": "toggle-play",
+          "options": [
+            [
+              "toggle-play",
+              "Play / pause"
+            ],
+            [
+              "play",
+              "Play"
+            ],
+            [
+              "pause",
+              "Pause"
+            ],
+            [
+              "next",
+              "Next track"
+            ],
+            [
+              "previous",
+              "Previous track"
+            ],
+            [
+              "toggle-mute",
+              "Mute Pear (Windows app)"
+            ],
+            [
+              "shuffle",
+              "Shuffle"
+            ],
+            [
+              "repeat",
+              "Cycle repeat"
+            ],
+            [
+              "restart",
+              "Restart track"
+            ],
+            [
+              "volume-up",
+              "Volume up"
+            ],
+            [
+              "volume-down",
+              "Volume down"
+            ],
+            [
+              "volume-set",
+              "Set volume"
+            ],
+            [
+              "playlist",
+              "Play / queue playlist"
+            ],
+            [
+              "track",
+              "Play / queue track"
+            ],
+            [
+              "none",
+              "Do nothing"
+            ]
+          ]
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "volumeStep",
+          "label": "Volume step (%) per detent",
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 25
+        },
+        {
+          "key": "volumeTarget",
+          "label": "Set volume (%)",
+          "type": "number",
+          "default": 50,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "playlistId",
+          "label": "Playlist URL or ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "trackIds",
+          "label": "Optional video IDs or watch URLs (one per line; overrides playlist)",
+          "type": "multiline",
+          "default": ""
+        },
+        {
+          "key": "queueMode",
+          "label": "Queue behavior",
+          "type": "select",
+          "default": "next",
+          "options": [
+            [
+              "next",
+              "Play now (queue playlist first)"
+            ],
+            [
+              "end",
+              "Append to queue"
+            ]
+          ]
+        },
+        {
+          "key": "playlistShuffle",
+          "label": "Playlist play order",
+          "type": "select",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "Original playlist order (exact at 1 request)"
+            ],
+            [
+              "on",
+              "Randomize every time"
+            ]
+          ]
+        },
+        {
+          "key": "queueConcurrency",
+          "label": "Simultaneous queue requests",
+          "type": "select",
+          "default": "4",
+          "options": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "8",
+              "8"
+            ],
+            [
+              "10",
+              "10"
+            ],
+            [
+              "12",
+              "12"
+            ]
+          ]
+        },
+        {
+          "key": "videoId",
+          "label": "Track URL or video ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "toggle-play",
+      "name": "Play / Pause",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "play",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "name": "Play",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "play",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "name": "Pause",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "pause",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "name": "Next Track",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "skip-forward",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "previous",
+      "name": "Previous Track",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "skip-back",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "name": "Restart Track",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "rotate-ccw",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "volume-up",
+      "name": "Pear Volume Up",
+      "description": "Adjust Pear Desktop’s Windows audio session only, not the internal player slider or system volume.",
+      "icon": "volume-2",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "volumeStep",
+          "label": "Volume step (%) per detent",
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 25
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "volume-down",
+      "name": "Pear Volume Down",
+      "description": "Adjust Pear Desktop’s Windows audio session only, not the internal player slider or system volume.",
+      "icon": "volume-1",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "volumeStep",
+          "label": "Volume step (%) per detent",
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 25
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "volume-set",
+      "name": "Pear Set Volume",
+      "description": "Adjust Pear Desktop’s Windows audio session only, not the internal player slider or system volume.",
+      "icon": "volume-2",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "volumeTarget",
+          "label": "Set volume (%)",
+          "type": "number",
+          "default": 50,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "toggle-mute",
+      "name": "Pear Mute",
+      "description": "Adjust Pear Desktop’s Windows audio session only, not the internal player slider or system volume.",
+      "icon": "volume-x",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "audioProcess",
+          "label": "Windows audio process (blank = auto-detect Pear)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "shuffle",
+      "name": "Shuffle",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "skip-forward",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "name": "Repeat",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "rotate-ccw",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "playlist",
+      "name": "Start / Queue Playlist",
+      "description": "Resolve a playlist URL or manual track IDs, then play or append using Pear’s current queue API.",
+      "icon": "music",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "playlistId",
+          "label": "Playlist URL or ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "trackIds",
+          "label": "Optional video IDs or watch URLs (one per line; overrides playlist)",
+          "type": "multiline",
+          "default": ""
+        },
+        {
+          "key": "queueMode",
+          "label": "Queue behavior",
+          "type": "select",
+          "default": "next",
+          "options": [
+            [
+              "next",
+              "Play now (queue playlist first)"
+            ],
+            [
+              "end",
+              "Append to queue"
+            ]
+          ]
+        },
+        {
+          "key": "playlistShuffle",
+          "label": "Playlist play order",
+          "type": "select",
+          "default": "off",
+          "options": [
+            [
+              "off",
+              "Original playlist order (exact at 1 request)"
+            ],
+            [
+              "on",
+              "Randomize every time"
+            ]
+          ]
+        },
+        {
+          "key": "queueConcurrency",
+          "label": "Simultaneous queue requests",
+          "type": "select",
+          "default": "4",
+          "options": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "8",
+              "8"
+            ],
+            [
+              "10",
+              "10"
+            ],
+            [
+              "12",
+              "12"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "name": "Start / Queue Track",
+      "description": "Controls Pear Desktop only. Can also assign to a knob/dial press.",
+      "icon": "music",
+      "inputs": [
+        "press"
+      ],
+      "params": [
+        {
+          "key": "port",
+          "label": "Pear API port",
+          "type": "number",
+          "default": 26538,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Custom label (optional)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "videoId",
+          "label": "Track URL or video ID",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "queueMode",
+          "label": "Queue behavior",
+          "type": "select",
+          "default": "next",
+          "options": [
+            [
+              "next",
+              "Play now (keep existing queue)"
+            ],
+            [
+              "end",
+              "Append to queue"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

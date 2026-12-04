@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+const {resolvePlaylist}=require('../com.local.pear-dial/playlist.js');
+const parsers={videoId:x=>x,playlistId:x=>x};
+const id=i=>'v'+String(i).padStart(10,'0');
+const item=i=>({playlistVideoRenderer:{videoId:id(i)}});
+const token=i=>({continuationItemRenderer:{continuationEndpoint:{continuationCommand:{token:String(i)}}}});
+const html=(items)=>`<script>var ytInitialData = ${JSON.stringify({playlistVideoListRenderer:{contents:items}})};</script><script>{"INNERTUBE_API_KEY":"mock-key","INNERTUBE_CLIENT_VERSION":"1.0"}</script>`;
+(async()=>{
+ let calls=0;
+ global.fetch=async()=>{calls++;throw Error('Unexpected network request');};
+ assert.deepEqual(await resolvePlaylist({trackIds:`${id(1)}, ${id(2)}`},parsers),[id(1),id(2)]);assert.equal(calls,0);
+ const count=1234, pageSize=40;
+ const page=offset=>{const next=Math.min(offset+pageSize,count);return [...Array.from({length:next-offset},(_,i)=>item(offset+i)),...(next<count?[token(next)]:[])];};
+ global.fetch=async(url,opts={})=>{calls++;const u=new URL(url);assert.equal(u.hostname,'www.youtube.com');if(!opts.method)return new Response(html(page(0)));const {continuation}=JSON.parse(opts.body);return Response.json({contents:page(Number(continuation))});};
+ assert.deepEqual(await resolvePlaylist({playlistId:'test-list'},parsers),Array.from({length:count},(_,i)=>id(i)));assert.equal(calls,Math.ceil(count/pageSize));
+ const hosts=[];global.fetch=async(url)=>{const {hostname}=new URL(url);hosts.push(hostname);return hostname==='www.youtube.com'?new Response('blocked',{status:403}):new Response(html([item(9)]));};
+ assert.deepEqual(await resolvePlaylist({playlistId:'test-list'},parsers),[id(9)]);assert.deepEqual(hosts,['www.youtube.com','music.youtube.com']);
+ global.fetch=async()=>new Response('blocked',{status:403});await assert.rejects(resolvePlaylist({playlistId:'test-list'},parsers),/Check the playlist URL or paste manual track IDs/);
+ console.log('PASS manual IDs, 1,234-track built-in pagination, YouTube Music fallback, error guidance');
+})().catch(e=>{console.error(e);process.exitCode=1});
